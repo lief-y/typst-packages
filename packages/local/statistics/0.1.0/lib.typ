@@ -1,7 +1,7 @@
 #let binom-dist(k, n, p, cumulative: true) = {
   let result = 0
   if cumulative {
-    for i in range(0, k) {
+    for i in range(0, k+1) {
       result = result + calc.binom(n, i)*calc.pow(p, i)*calc.pow(1 - p, n - i)
     } 
   } else {
