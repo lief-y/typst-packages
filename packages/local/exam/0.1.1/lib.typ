@@ -225,6 +225,7 @@
   intro: none,  // used to display a hint about clean writing and if grammar is valued, etc...
   sol: false, // show solutions
   coverpage: true, // show name and grade box
+  gradetable: true,
   body
 ) = {
   // Cover page
@@ -299,90 +300,92 @@
   } 
     
 // create grading table
-  context {
-    let totalquestions = qstcounter.final().first()
+  if gradetable {
+    context {
+      let totalquestions = qstcounter.final().first()
 
-    let qscores =()
-    let questionscore = for n in range(0, totalquestions) {
-      n = n + 1
-      let qn = query(metadata.where(value: "question")).at(n - 1).location()      
-      let qnplus1 = if n == totalquestions {
-        if query(metadata.where(value: "Bonus")).len() > 0 {
-          query(metadata.where(value: "Bonus")).first().location()
+      let qscores =()
+      let questionscore = for n in range(0, totalquestions) {
+        n = n + 1
+        let qn = query(metadata.where(value: "question")).at(n - 1).location()      
+        let qnplus1 = if n == totalquestions {
+          if query(metadata.where(value: "Bonus")).len() > 0 {
+            query(metadata.where(value: "Bonus")).first().location()
+          } else {
+            query(metadata.where(value: "endofexam")).first().location()
+          }
         } else {
-          query(metadata.where(value: "endofexam")).first().location()
+          query(metadata.where(value: "question")).at(n).location()
         }
-      } else {
-        query(metadata.where(value: "question")).at(n).location()
+
+        let qnscore = if n == 0 {
+          total_points.at(qnplus1)
+        } else {
+          total_points.at(qnplus1) - total_points.at(qn)
+        } 
+        qscores = qscores + (qnscore,)
+      }
+      
+      let questions = for n in range(0, totalquestions) {
+        n = n + 1
+        ([*Q#n*\ (#qscores.at(n - 1) pts)],)
       }
 
-      let qnscore = if n == 0 {
-        total_points.at(qnplus1)
-      } else {
-        total_points.at(qnplus1) - total_points.at(qn)
-      } 
-      qscores = qscores + (qnscore,)
-    }
+      let totalbonusquetions = bonuscounter.final().first()
+
+      let bonusscore =()
+      let questionscore = for n in range(0, totalbonusquetions) {
+        n = n + 1
+        let bqn = query(metadata.where(value: "Bonus")).at(n - 1).location()      
+        let bqnplus1 = {if n == totalbonusquetions {
+          query(metadata.where(value: "endofexam")).first().location()
+        } else {
+          query(metadata.where(value: "Bonus")).at(n).location()
+        }}
+
+        let bqnscore = {if n == 0 {
+          total_bonus.at(bqnplus1)
+        } else {
+          total_bonus.at(bqnplus1) - total_bonus.at(bqn)
+        }}
+        bonusscore = bonusscore + (bqnscore,)
+      }
+
+      let bonusquestions = for n in range(0, totalbonusquetions) {
+        n = n + 1
+        ([*Bonus #n*\ (#bonusscore.at(n - 1) pts)],)
+      }
+      
+      let totalofall = totalquestions + totalbonusquetions
+
+      let questionsandbonus = questions + bonusquestions
+
+      let totalrows = calc.ceil((totalofall) / 6)
+
+      let questionarray = questionsandbonus.slice(0, calc.min(totalofall, 6)) + ([],)*(6 - calc.min(totalofall, 6)) + ([],) * 6
     
-    let questions = for n in range(0, totalquestions) {
-      n = n + 1
-      ([*Q#n*\ (#qscores.at(n - 1) pts)],)
+      let tq = totalofall
+      while totalrows > 1 {
+        questionsandbonus = questionsandbonus.slice(6)
+        tq = tq - 6
+        questionarray = questionarray + questionsandbonus.slice(0, calc.min(tq, 6)) + ([],)*(6 - calc.min(tq, 6))  + ([],) * 6
+        totalrows = totalrows - 1
+      }
+
+
+      v(1fr)
+      table(
+        columns: (1fr, ) * 6,
+        align: center+horizon,
+        stroke: 1.5pt,
+        rows: 3em,
+        ..questionarray,
+        table.cell(colspan: 2, align: right, stroke: (left: none, bottom: none))[],
+        table.cell(colspan: 2, inset: 0.5em, text(1.6em)[*Total Score :*]),
+        table.cell(colspan: 2, inset: 0.5em, [#h(1fr) / #pointtotal])
+      )
+      v(0.5em)
     }
-
-    let totalbonusquetions = bonuscounter.final().first()
-
-    let bonusscore =()
-    let questionscore = for n in range(0, totalbonusquetions) {
-      n = n + 1
-      let bqn = query(metadata.where(value: "Bonus")).at(n - 1).location()      
-      let bqnplus1 = {if n == totalbonusquetions {
-        query(metadata.where(value: "endofexam")).first().location()
-      } else {
-        query(metadata.where(value: "Bonus")).at(n).location()
-      }}
-
-      let bqnscore = {if n == 0 {
-        total_bonus.at(bqnplus1)
-      } else {
-        total_bonus.at(bqnplus1) - total_bonus.at(bqn)
-      }}
-      bonusscore = bonusscore + (bqnscore,)
-    }
-
-    let bonusquestions = for n in range(0, totalbonusquetions) {
-      n = n + 1
-      ([*Bonus #n*\ (#bonusscore.at(n - 1) pts)],)
-    }
-    
-    let totalofall = totalquestions + totalbonusquetions
-
-    let questionsandbonus = questions + bonusquestions
-
-    let totalrows = calc.ceil((totalofall) / 6)
-
-    let questionarray = questionsandbonus.slice(0, calc.min(totalofall, 6)) + ([],)*(6 - calc.min(totalofall, 6)) + ([],) * 6
-  
-    let tq = totalofall
-    while totalrows > 1 {
-      questionsandbonus = questionsandbonus.slice(6)
-      tq = tq - 6
-      questionarray = questionarray + questionsandbonus.slice(0, calc.min(tq, 6)) + ([],)*(6 - calc.min(tq, 6))  + ([],) * 6
-      totalrows = totalrows - 1
-    }
-
-
-    v(1fr)
-    table(
-      columns: (1fr, ) * 6,
-      align: center+horizon,
-      stroke: 1.5pt,
-      rows: 3em,
-      ..questionarray,
-      table.cell(colspan: 2, align: right, stroke: (left: none, bottom: none))[],
-      table.cell(colspan: 2, inset: 0.5em, text(1.6em)[*Total Score :*]),
-      table.cell(colspan: 2, inset: 0.5em, [#h(1fr) / #pointtotal])
-    )
-    v(0.5em)
   }
   
   pagebreak()
