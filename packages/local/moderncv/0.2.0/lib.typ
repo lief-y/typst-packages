@@ -205,13 +205,16 @@
 }
 
 #let _enum_marker(n, liststyle, headinglayout, primarycolor) = {
-  box(
-    baseline: if liststyle == "fancy" { -40% } else { 12.5% },
-    width: if headinglayout == "grid" { _left_column_width } else { _parindent },
-  )[
-    #if liststyle == "fancy" {
+  let marker_width = if headinglayout == "grid" { _left_column_width } else { _parindent }
+
+  if liststyle == "fancy" {
+    // The hidden strut gives the marker the same line box as the first line
+    // of the item. Centering the badge in that box keeps it aligned with that
+    // line for any font family or size, without a magic baseline offset.
+    box(width: marker_width, {
+      hide[Ag]
       place(
-        dy: -0.1em,
+        horizon + left,
         dx: if headinglayout == "grid" { _column_gutter / 2 } else { 0em },
         rect(
           radius: 0.3em,
@@ -224,10 +227,13 @@
           ),
         ),
       )
-    } else {
-      [#n.]
-    }
-  ]
+    })
+  } else {
+    box(
+      baseline: 12.5%,
+      width: marker_width,
+    )[#n.]
+  }
 }
 
 // Public API ----------------------------------------------------------------
@@ -598,7 +604,7 @@
       columns: (size.width * 0.18, 1fr, meta_width),
       align: (right + top, left + top, right + top),
       column-gutter: _column_gutter,
-      row-gutter: 0.55 * style.leading,
+      row-gutter: 0.65 * style.leading,
       grid.cell(rowspan: if has_description { 2 } else { 1 }, {
         set par(justify: false)
         date
