@@ -1,0 +1,54 @@
+love2021:
+  type: Article
+  title: On Engines
+  author: ["Lovelace, Ada", "Babbage, Charles"]
+  date: 2021
+  page-range: 1-9
+  serial-number: { doi: "10.1000/xyz" }
+  parent: { type: Periodical, title: J. Comp. Phys., volume: 3, issue: 2 }
+conf23:
+  type: Article
+  title: Conference Thing
+  author: ["Babbage, Charles", "Lovelace, Ada"]
+  parent:
+    - type: Proceedings
+      title: Proc. of Things
+      date: 2023-06
+arx:
+  type: Article
+  title: A Preprint
+  author: "Lovelace, Ada"
+  date: 2025-02-03
+  serial-number: { arxiv: "2502.00001" }
+  url: https://arxiv.org/abs/2502.00001
+th:
+  type: Thesis
+  title: My Thesis
+  author: "Lovelace, Ada"
+  date: 2020
+  organization: MIT
+  publisher: MIT
+  genre: PhD thesis
+ch:
+  type: Chapter
+  title: A Chapter
+  author: "Lovelace, Ada"
+  parent: { type: Book, title: The Book, publisher: Springer, date: 2019 }
+sw:
+  type: Repository
+  title: Tool
+  author: "Lovelace, Ada"
+  date: 2018
+  url: https://github.com/a/b
+journal-with-arxiv:
+  type: Article
+  title: Published Version of a Preprint
+  author: ["Lovelace, B. A.", "Lovelace, A. M."]
+  date: 2024
+  serial-number: { arxiv: "2401.00001" }
+  parent: { type: Periodical, title: Annals of Computing }
+forthcoming:
+  type: Article
+  title: Forthcoming Paper
+  author: "Lovelace, Ada"
+  parent: { type: Periodical, title: Annals of Computing }

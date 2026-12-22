@@ -1,0 +1,17 @@
+[package]
+name = "moderncv"
+version = "0.3.0"
+entrypoint = "lib.typ"
+authors = ["F. Y."]
+license = "GPL-3.0-only"
+description = "A compact, customizable curriculum vitae template with line and grid heading styles and grouped publication lists."
+repository = "https://github.com/lief-y/typst-packages"
+compiler = "0.14.0"
+keywords = ["cv", "resume", "curriculum vitae", "moderncv"]
+categories = ["cv"]
+exclude = ["tests"]
+
+[template]
+path = "template"
+entrypoint = "main.typ"
+thumbnail = "thumbnail.png"

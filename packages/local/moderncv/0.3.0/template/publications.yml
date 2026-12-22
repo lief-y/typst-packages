@@ -1,0 +1,21 @@
+# Publications in Hayagriva, Typst's native bibliography format. A BibTeX file
+# works just as well; change the file name in main.typ to use one.
+notes2024:
+  type: Article
+  title: Notes on the Analytical Engine
+  author: ["Lovelace, Ada", "Babbage, Beatrice", "Turing, Clara"]
+  date: 2024
+  page-range: 1-24
+  parent:
+    type: Periodical
+    title: Journal of Symbolic Computation
+    volume: 12
+
+symbolic2022:
+  type: Article
+  title: Symbolic Methods for Mechanical Computation
+  author: ["Lovelace, Ada", "Turing, Clara"]
+  date: 2022
+  parent:
+    type: Proceedings
+    title: Proceedings of the Computing Society
