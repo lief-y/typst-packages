@@ -232,13 +232,15 @@ through the options above rather than importing those helpers.
 ## Tests and preview
 
 The `tests` directory contains visual regression documents for the grid/plain
-theme, sparse authors, and page breaks. From the repository root:
+theme, sparse authors, page breaks, and first-line alignment of fancy enum
+markers. From the repository root:
 
 ```sh
 export TYPST_PACKAGE_PATH="$PWD/packages"
 typst compile packages/local/moderncv/0.2.0/tests/grid.typ /tmp/moderncv-grid.pdf
 typst compile packages/local/moderncv/0.2.0/tests/sparse.typ /tmp/moderncv-sparse.pdf
 typst compile packages/local/moderncv/0.2.0/tests/edge-cases.typ /tmp/moderncv-edge-cases.pdf
+typst compile packages/local/moderncv/0.2.0/tests/enum-alignment.typ /tmp/moderncv-enum-alignment.pdf
 ```
 
 The package itself is licensed under GPL-3.0-only; see [LICENSE](LICENSE).
